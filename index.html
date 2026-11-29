@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABB vs AVL — Demonstração</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ABB <span>vs</span> AVL</h1>
+    <p>Mesmos números, duas árvores. Veja o que acontece com a altura.</p>
+  </header>
+
+  <section class="controles">
+    <input id="valor" type="text" placeholder="Ex.: 50 ou 10, 20, 30" autocomplete="off">
+    <button id="btnInserir" class="primario">Inserir</button>
+    <button id="btnBuscar">Buscar</button>
+    <button id="btnRemover">Remover</button>
+    <span class="sep"></span>
+    <button id="btnPior">Pior caso (ordenado)</button>
+    <button id="btnAleatorio">Aleatório</button>
+    <button id="btnLimpar" class="perigo">Limpar</button>
+    <label class="velocidade">Velocidade
+      <input id="velocidade" type="range" min="0.5" max="3" step="0.5" value="1">
+    </label>
+  </section>
+
+  <main>
+    <article class="painel" id="painelABB">
+      <div class="topo">
+        <h2>Árvore de Busca Binária</h2>
+        <div class="stats">
+          <div><b id="abbAltura">0</b><small>altura</small></div>
+          <div><b id="abbNos">0</b><small>nós</small></div>
+          <div><b id="abbComp">–</b><small>comparações</small></div>
+        </div>
+      </div>
+      <svg id="svgABB" viewBox="0 0 600 430"></svg>
+      <p class="msg" id="msgABB">Insira valores para começar.</p>
+    </article>
+
+    <article class="painel" id="painelAVL">
+      <div class="topo">
+        <h2>Árvore AVL</h2>
+        <div class="stats">
+          <div><b id="avlAltura">0</b><small>altura</small></div>
+          <div><b id="avlNos">0</b><small>nós</small></div>
+          <div><b id="avlComp">–</b><small>comparações</small></div>
+        </div>
+      </div>
+      <svg id="svgAVL" viewBox="0 0 600 430"></svg>
+      <p class="msg" id="msgAVL">Rebalanceia sozinha com rotações.</p>
+    </article>
+  </main>
+
+  <footer>
+    <span><i class="dot fb"></i>FB = altura(esq) − altura(dir)</span>
+    <span><i class="dot ruim"></i>FB = ±2 → desbalanceado</span>
+    <span><i class="dot caminho"></i>caminho da busca</span>
+    <span><i class="dot achou"></i>encontrado</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
